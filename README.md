@@ -33,6 +33,7 @@
 - [Media Surface](https://native-sdk.dev/components/media-surface) - Native SDK 0.5.3 component for presenting externally produced RGBA textures such as video, camera, or custom-renderer frames through a model-bound surface ID.
 - [Native SDK Package](https://native-sdk.dev/packages) - NPM package and CLI distribution for the SDK.
 - [Tooltip](https://native-sdk.dev/components/tooltip) - Runtime-managed anchored tooltip with hover intent, keyboard-focus behavior, configurable delay, and deterministic automation support.
+- [Weaver](https://github.com/SunkenInTime/weaver#readme) - Pre-alpha Windows and macOS desktop-widget platform with a TSX authoring SDK, CLI, Zig and QuickJS runtime, and a maintained Native SDK fork for transparent desktop surfaces.
 
 ## Framework Integrations
 
@@ -46,17 +47,22 @@
 
 ## Apps
 
+- [Agent-Farm](https://github.com/jasonkneen/Agent-Farm-Web-Desktop/tree/main/desktop#readme) - macOS AI-agent control plane with a Native SDK and Zig shell around a React workspace for local and remote agent silos, provider routes, and streamed sessions.
 - [Audiobook Maker](https://github.com/lichen0114/audiobook-maker/tree/main/desktop#readme) - Native macOS audiobook generation app for a Kokoro TTS backend using Native SDK markup, Zig state, native file picking, and bundled Python, MLX, FFmpeg, and espeak runtime dependencies.
 - [Artemis](https://github.com/boydvoid/artemis#readme) - Early macOS and Linux database browser for PostgreSQL and SQLite using a Native SDK WebView shell, Zig-native database drivers, and a React data grid.
+- [Chessboard](https://github.com/hxddh/chessboard#readme) - macOS and Windows chess app using a Native SDK WebView shell, canvas rendering, Stockfish, lessons, puzzles, game analysis, and PGN workflows.
 - [Chutes E2EE Native SDK Proof](https://github.com/alex-drocks/chutes-e2ee-chat-nativesdk#readme) - Native-rendered proof app for encrypted Chutes.ai chat requests using Zig, Native markup, `fx.fetch`, and Native SDK automation.
 - [Compressor](https://github.com/sonnylazuardi/compressor#readme) - Native Windows image compressor using Native markup, Zig state, native file dialogs, drag and drop, and Bun-powered WebP encoding.
 - [GIFBin](https://github.com/henryoman/gifbin#readme) - Native GIF creation app using a Native SDK GPU surface, canvas widgets, Zig state, drag and drop, native dialogs, image decoding, and GIF export.
+- [Goban](https://github.com/hxddh/goban#readme) - macOS and Windows Gomoku app using a Native SDK WebView shell and canvas rendering, with AI play, tactical exercises, analysis, and SGF import and export.
 - [Hyper Term](https://github.com/phodal/hyper-term#readme) - macOS-first terminal and coding-agent workspace using Native SDK for native chrome, a Rust-owned PTY bridge, and an anchored system WebView for terminal rendering.
 - [Inbox Zero Mail](https://github.com/inbox-zero/inbox-zero-mail/tree/main/NativeApp#readme) - Cross-platform Gmail and Outlook client rendered with Native SDK and Zig, with OAuth, native multi-window composition, search, message actions, and deterministic tests.
 - [Lavalamp](https://github.com/root-daemon/lavalamp-rewritten#readme) - Local AI coding assistant with a Native SDK desktop client for sessions, streamed conversations, tool results, permissions, questions, and composer workflows.
 - [Lumiveo](https://github.com/fujahgabriel/Lumiveo#readme) - macOS app-demo video editor using a Native SDK Zig and WebView shell, React and Remotion editing, native dialogs, and a bundled local worker.
 - [Maat](https://github.com/lzitser23/maat#readme) - Local-first macOS and Windows visual asset manager using Native SDK, Zig, React, SQLite, native file operations, and a system WebView.
 - [Mac Cleaner](https://github.com/jellydn/mac-cleaner#readme) - Native macOS cleaner dashboard using Native SDK markup and Zig to run Mole status, cleanup, optimization, purge, and history commands.
+- [MDitor](https://github.com/mejiasd3v/mditor#readme) - Native macOS Markdown editor and viewer using Native SDK and Zig for a GPU-rendered split editor and preview with GFM, LaTeX math, Mermaid diagrams, and file associations.
+- [mdv](https://github.com/Sunseeker/md-viewer#readme) - Minimal macOS Markdown viewer using a Native SDK and Zig shell with a system WebView, live reload, syntax highlighting, Mermaid diagrams, and Finder file associations.
 - [Mousemove](https://github.com/wjx/mousemove#readme) - Native Windows mouse activity utility using Native SDK canvas rendering, raw input handling, background timers, and a click-through desktop overlay.
 - [OCPP DebugKit Studio](https://github.com/ocpp-debugkit/studio#readme) - Early-stage native OCPP charging-session debugger built with Zig and Native SDK, with macOS/Linux CI and automation-driven smoke testing.
 - [OfficeMachine Music](https://github.com/brianrabil/officemachine/tree/main/apps/music-player#readme) - Local-first macOS music player rendered entirely with Native SDK, with album browsing, search, native menus, cover art, playback controls, and a persistent queue.
@@ -66,8 +72,11 @@
 - [Plaza](https://github.com/zig-nostr/plaza#readme) - Fast, local-first Nostr client built with Zig and Native SDK, with native-rendered feeds, profiles, relays, search, and cross-platform CI.
 - [Press](https://github.com/Lulzx/press#readme) - Native macOS video compressor using Native SDK, Zig, drag and drop, file dialogs, live FFmpeg progress, and quality presets.
 - [Project Orbit](https://github.com/Tarachand-Gupta/project-orbit#readme) - AI sandbox game shipping a macOS and Linux desktop shell built with Native SDK, a system WebView, and a Zig bridge.
+- [Qrcode](https://github.com/doubleyeh/qrcode#readme) - Native Windows QR-code generator using a Native SDK and Zig shell with a WebView2-rendered interface.
+- [Shriflow](https://github.com/shrix1/shriflow#readme) - Native macOS push-to-talk dictation app using Native SDK markup and Zig with local or cloud transcription, LLM cleanup, global text injection, and a recording HUD.
 - [Signet](https://github.com/zig-nostr/signet#readme) - Native macOS Nostr signer using a Native SDK and Zig approval interface for NIP-46 requests handled by an isolated daemon.
 - [SkillManager](https://github.com/TudorAndrei/SkillManager#readme) - macOS and Linux agent-skill manager using Native SDK, Zig bridge commands, and a React WebView to discover, install, update, and remove skills.
+- [Timex](https://github.com/nealpro/timex#readme) - Native project timer and scheduler using a Native SDK interface, Zig, SQLite, macOS notifications, and a companion MCP server for coding-agent control.
 - [Token Tach](https://github.com/phall1/token-tach#readme) - Native macOS menu bar app for AI coding-agent token usage using Native SDK, Zig, Metal rendering, local ledger tailing, and a vendored Native SDK fork for popover and status-item support.
 - [Video Transcribe](https://github.com/stevederico/video-transcribe-mac#readme) - Native macOS transcription app using Native SDK markup and a TypeScript core with local whisper.cpp and optional xAI speech-to-text backends.
 - [Widgoal](https://github.com/eyadhammouda/widgoal#readme) - Native macOS football score widget using Native SDK native views, a Metal GPU surface, ESPN score data, league and team following, and live menu bar updates.
