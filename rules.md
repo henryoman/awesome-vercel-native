@@ -32,7 +32,7 @@ Popularity, star count, ownership, and affiliation do not determine eligibility.
 
 The linked project page must show verifiable evidence of its Native SDK connection. Useful evidence includes:
 
-- an `app.zon` manifest;
+- a schema-backed `app.json` manifest, or the supported `app.zon` compatibility format;
 - a Native SDK package or source dependency;
 - `.native` markup or Native SDK Zig imports;
 - Native SDK build, development, testing, automation, or packaging instructions;
@@ -49,7 +49,7 @@ It must provide one or more of the following:
 
 - Native SDK components, widgets, effects, or view helpers;
 - Native SDK bindings, bridge integrations, adapters, or platform capabilities;
-- reusable `app.zon`, markup, automation, packaging, or build functionality;
+- reusable `app.json`/`app.zon`, markup, automation, packaging, or build functionality;
 - an installable API whose documented purpose is extending Native SDK applications.
 
 The project's README must include a Native SDK usage example or clear integration instructions. It must also show a direct Native SDK dependency or other source-level integration.
@@ -99,7 +99,11 @@ First-party Native SDK skills are preferred. A community skill must provide dist
 
 ## Current SDK and Forks
 
-Projects must use the current official [`vercel-labs/native`](https://github.com/vercel-labs/native) repository or published Native SDK package. Projects that still depend on superseded predecessors, legacy CLIs, or abandoned forks are excluded until they migrate and document the current integration.
+Projects must use the official [`vercel-labs/native`](https://github.com/vercel-labs/native) repository, a published `@native-sdk/*` package, or a qualifying maintained fork. New projects should use the schema-backed `app.json` manifest; the SDK's supported `app.zon` compatibility format remains valid for maintained applications.
+
+The historical `vercel-labs/zero-native` repository, its package names, and its CLI do not qualify. A leftover internal compatibility identifier such as a `zero://` URL is not enough to reject an otherwise valid Native SDK application, but it is also not evidence of a Native SDK connection. The dependency, build instructions, and checked-in implementation must resolve to `vercel-labs/native`, a published `@native-sdk/*` release, or a qualifying maintained fork.
+
+Projects that still depend on another superseded predecessor or an abandoned fork are excluded until they migrate and document the Native SDK integration.
 
 A fork must track a current Native SDK version and add meaningful functionality, platform support, documentation, or technical value. Unchanged mirrors and lightly renamed copies are excluded.
 

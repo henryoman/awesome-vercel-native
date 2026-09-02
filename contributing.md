@@ -23,9 +23,9 @@ Every submission must satisfy all applicable requirements in [the curation rules
 - Stable enough for another person to run, install, study, or reuse.
 - Licensed or accompanied by clear usage terms when it contains reusable code.
 
-For apps, the repository or project page should provide visible evidence that it uses Native SDK. Good evidence includes an `app.zon`, Native SDK dependency, source code, build instructions, screenshots, or a release/download page.
+For apps, the repository or project page should provide visible evidence that it uses Native SDK. Good evidence includes a schema-backed `app.json` (or supported `app.zon` compatibility manifest), a published `@native-sdk/*`, `vercel-labs/native`, or qualifying maintained-fork dependency, source code, build instructions, screenshots, or a release/download page.
 
-Projects that depend on a superseded predecessor, legacy CLI, or abandoned fork do not qualify. They can be reconsidered after migrating to the current official Native SDK repository or package and documenting that integration.
+Projects that depend on the historical `vercel-labs/zero-native` repository, its packages or CLI, another superseded predecessor, or an abandoned fork do not qualify. They can be reconsidered after migrating to the official Native SDK repository, a published `@native-sdk/*` package, or a qualifying maintained fork and documenting that integration.
 
 Libraries and packages receive an additional scope check: they must be designed specifically for Native SDK and provide reusable Native SDK functionality. A generic Zig or frontend library does not qualify merely because a Native SDK app uses it. See [Libraries & Packages](rules.md#libraries--packages) for the complete rule and examples.
 

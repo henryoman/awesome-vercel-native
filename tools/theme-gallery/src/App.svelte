@@ -16,11 +16,11 @@
     ["github", "Familiar GitHub-style UI palette.", ["#ffffff", "#0d1117", "#0969da"]],
   ];
 
-  const install = "curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-native-sdk/main/scripts/install-theme.sh | sh -s -- all";
-  const sourceBase = "https://github.com/henryoman/awesome-native-sdk/blob/main/themes";
-  const repoUrl = "https://github.com/henryoman/awesome-native-sdk";
+  const install = "curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all";
+  const sourceBase = "https://github.com/henryoman/awesome-vercel-native/blob/main/themes";
+  const repoUrl = "https://github.com/henryoman/awesome-vercel-native";
   const vercelUrl = "https://vercel.com";
-  const editUrl = "https://github.com/henryoman/awesome-native-sdk/edit/main/tools/theme-gallery/src/App.svelte";
+  const editUrl = "https://github.com/henryoman/awesome-vercel-native/edit/main/tools/theme-gallery/src/App.svelte";
   let copied = false;
 
   async function copyInstall() {

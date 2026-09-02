@@ -8,12 +8,13 @@ The packs use a proposed theme layout for Native SDK.
 
 Current Native SDK theme selection is manifest/API vocabulary:
 
-```zig
-.{
-    .id = "com.example.app",
-    .name = "example",
-    .version = "0.1.0",
-    .theme = "geist",
+```json
+{
+  "$schema": "https://schema.native-sdk.dev/app/v1.json",
+  "id": "com.example.app",
+  "name": "example",
+  "version": "0.1.0",
+  "theme": "geist"
 }
 ```
 
@@ -33,10 +34,10 @@ Or install one theme:
 curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- graphite
 ```
 
-Then select a theme from `app.zon` once the SDK registry supports app-local theme modules:
+Then select a theme from `app.json` once the SDK registry supports app-local theme modules:
 
-```zig
-.theme = "graphite"
+```json
+{ "theme": "graphite" }
 ```
 
 For official built-ins, open a pull request to `vercel-labs/native` that adds `src/primitives/canvas/themes/<name>.zig` and wires it into the theme registry.

@@ -18,7 +18,7 @@ That is the same shape as `src/primitives/canvas/themes/geist.zig` in Native SDK
 The current built-in path is:
 
 ```txt
-app.zon .theme = "geist"
+app.json "theme": "geist"
   -> app_runner.manifestThemePack()
   -> canvas.ThemePack.fromName("geist")
   -> ThemeOptions.pack = .geist
@@ -29,7 +29,7 @@ app.zon .theme = "geist"
 The proposed change is only to make that registry accept more Zig modules:
 
 ```txt
-app.zon .theme = "cobalt"
+app.json "theme": "cobalt"
   -> app_runner.manifestThemePack()
   -> theme registry resolves "cobalt"
   -> cobalt.designTokens(color_scheme, contrast)
@@ -53,14 +53,15 @@ The file stem and manifest-facing theme name should match.
 
 ## Selection
 
-Apps still select themes with `app.zon`:
+Apps select themes with the current `app.json` manifest:
 
-```zig
-.{
-    .id = "com.example.app",
-    .name = "example",
-    .version = "0.1.0",
-    .theme = "cobalt",
+```json
+{
+  "$schema": "https://schema.native-sdk.dev/app/v1.json",
+  "id": "com.example.app",
+  "name": "example",
+  "version": "0.1.0",
+  "theme": "cobalt"
 }
 ```
 
@@ -130,20 +131,20 @@ Unknown names stay build errors, but the error should list all discovered names.
 The easiest install flow should copy or vendor the Zig module into the app:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-native-sdk/main/scripts/install-theme.sh | sh -s -- all
+curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all
 ```
 
 ```txt
 my-app/
-  app.zon
+  app.json
   themes/
     cobalt.zig
 ```
 
 Then:
 
-```zig
-.theme = "cobalt"
+```json
+{ "theme": "cobalt" }
 ```
 
 For package installs later, the package should still expose the same thing: a Zig module with `designTokens(...)`.
