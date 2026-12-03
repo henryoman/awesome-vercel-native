@@ -7,10 +7,10 @@ npm install
 npm run dev
 ```
 
-Install every theme into an app-local `themes/` directory:
+Copy every pack into a Zig-core app's `src/themes/` directory:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all
+curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all src/themes
 ```
 
-This is intentionally separate from the repo root. It is a basic preview/index, not the source of truth for theme tokens.
+Follow the [theme guide](../../themes/README.md) to import a pack and supply its tokens to your app.

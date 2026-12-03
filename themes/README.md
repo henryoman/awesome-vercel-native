@@ -2,15 +2,11 @@
 
 Browse the complete collection visually in the [Native SDK Theme Gallery](https://nativesdkthemes.vercel.app).
 
-This directory is the canonical index for the repository's Native SDK themes. It includes the individual packs, the [theme-pack specification](SPEC.md), and the [installer source](../scripts/install-theme.sh).
-
-The packs use a proposed theme layout for Native SDK.
-
-Current Native SDK theme selection is manifest/API vocabulary:
+Native SDK exposes two built-in theme names in `app.json`, `house` and `geist`.
 
 ```json
 {
-  "$schema": "https://schema.native-sdk.dev/app/v1.json",
+  "$schema": "https://raw.githubusercontent.com/vercel-labs/native/main/apps/schema/public/app/v1.json",
   "id": "com.example.app",
   "name": "example",
   "version": "0.1.0",
@@ -18,34 +14,37 @@ Current Native SDK theme selection is manifest/API vocabulary:
 }
 ```
 
-Today, `house` and `geist` are built-in theme packs wired through `ThemePack` and `DesignTokens.theme()`. This folder mirrors that setup with one Zig module per theme exporting `designTokens(color_scheme, contrast)`.
+For TypeScript cores, the SDK's [theming guide](https://native-sdk.dev/docs/theming) covers model-driven built-in theme selection and accent overrides. The community packs here are Zig modules that export `designTokens(color_scheme, contrast)` for apps that supply their own design tokens.
 
 ## Install
 
-Copy a theme pack into an app-local `themes/` directory:
+Run the [installer](../scripts/install-theme.sh) from a Zig-core app's root to copy the packs into `src/themes/` for import from the app's Zig entry point.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all
+curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- all src/themes
 ```
 
 Or install one theme:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- graphite
+curl -fsSL https://raw.githubusercontent.com/henryoman/awesome-vercel-native/main/scripts/install-theme.sh | sh -s -- graphite src/themes
 ```
 
-Then select a theme from `app.json` once the SDK registry supports app-local theme modules:
+Import the pack in `src/main.zig` and supply its tokens in the existing `UiApp` options:
 
-```json
-{ "theme": "graphite" }
+```zig
+const graphite = @import("themes/graphite.zig");
+
+// In the UiApp options:
+.tokens = graphite.designTokens(.light, .standard),
 ```
 
-For official built-ins, open a pull request to `vercel-labs/native` that adds `src/primitives/canvas/themes/<name>.zig` and wires it into the theme registry.
+This example selects fixed light tokens. To follow runtime appearance, use `tokens_fn` with the current scheme and contrast from your app model. See the [theme-pack specification](SPEC.md) for the module interface.
 
 ## Packs
 
-- [House](house.zig) - the default built-in register.
-- [Geist](geist.zig) - the built-in Geist register.
+- [House](house.zig) - the default built-in token set.
+- [Geist](geist.zig) - the built-in Geist token set.
 - [Cobalt](cobalt.zig) - a blue-accent example extending `house`.
 - [Graphite](graphite.zig) - a dense neutral example extending `geist`.
 - [Solarized](solarized.zig) - classic low-contrast warm/cyan theme pack.
@@ -58,5 +57,3 @@ For official built-ins, open a pull request to `vercel-labs/native` that adds `s
 - [Catppuccin](catppuccin.zig) - soft pastel theme with Latte/Mocha-style light and dark palettes.
 - [Rose Pine](rose_pine.zig) - muted rose and pine palette with soft rounded surfaces.
 - [GitHub](github.zig) - familiar GitHub-style light and dark UI palette.
-
-See [SPEC.md](SPEC.md) for the loader and validation contract.

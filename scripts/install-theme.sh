@@ -47,10 +47,9 @@ if [ "$theme" = "all" ]; then
     for theme_name in $themes; do
         install_one "$theme_name"
     done
-
-    echo "installed theme pack to ${dest_dir}/"
-    echo "select one with: .theme = \"geist\""
 else
     install_one "$theme"
-    echo "select it with: .theme = \"${theme}\""
 fi
+
+echo "Custom packs are Zig modules. Import a pack and supply its design tokens to UiApp."
+echo "Usage guide: https://github.com/henryoman/awesome-vercel-native/tree/main/themes#readme"
