@@ -1,14 +1,12 @@
-<p align="center">
-  <img src="assets/nativesdkawesomelist.png" alt="Vercel Native SDK Awesome List" width="100%">
-</p>
+# Awesome Native SDK [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+> Community-curated apps, integrations, examples, themes, and tools for [Vercel Labs' Native SDK](https://native-sdk.dev).
 
 <p align="center">
-  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <img src="assets/nativesdkawesomelist.png" alt="" width="440">
 </p>
 
-> A community-curated collection of apps, examples, themes, and tools built with Native SDK, an open-source project from [Vercel Labs](https://github.com/vercel-labs).
-
-[Native SDK](https://native-sdk.dev) is Vercel Labs' experimental toolkit for building native desktop apps. It compiles TypeScript app cores and declarative `.native` views into native executables, with Zig cores and embedded WebViews as supported alternatives. Desktop support spans macOS, Linux, and Windows, with experimental iOS and Android embedding.
+Native SDK is an experimental, open-source toolkit that compiles TypeScript app cores and declarative `.native` views into desktop executables for macOS, Linux, and Windows. It also supports Zig cores, embedded WebViews, and experimental iOS and Android embedding.
 
 ## Contents
 
