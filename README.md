@@ -26,6 +26,7 @@
 - [App Model](https://native-sdk.dev/docs/app-model) - Model, message, update, effect, and hot-reload architecture for Native SDK apps.
 - [Automation](https://native-sdk.dev/docs/automation) - Drive running apps, inspect accessibility snapshots, capture screenshots, and record sessions for replay.
 - [Changelog](https://github.com/vercel-labs/native/blob/main/CHANGELOG.md) - Version-by-version record of Native SDK features, component additions, fixes, and migration notes.
+- [Code Signing](https://native-sdk.dev/docs/packaging/signing) - Sign macOS app bundles and DMGs with Developer ID, then notarize, staple, and validate release artifacts.
 - [Config](https://native-sdk.dev/docs/app-zon) - Schema-backed `app.json` manifest reference for metadata, permissions, capabilities, windows, packaging, security, and the supported `app.zon` compatibility format.
 - [Introduction](https://native-sdk.dev/docs/introduction) - Overview of the SDK's compiled app architecture, native rendering, and authoring model.
 - [Keyboard Shortcuts](https://native-sdk.dev/docs/keyboard-shortcuts) - Window-scoped and global shortcuts, including press and release events for hold-to-talk interactions.
@@ -37,6 +38,7 @@
 - [Releases](https://github.com/vercel-labs/native/releases) - Tagged SDK releases with release notes and platform downloads.
 - [ScriptC](https://github.com/vercel-labs/scriptc#readme) - Vercel Labs compiler used by Native SDK to turn supported TypeScript cores and services into native code without shipping Node or a JavaScript engine.
 - [Testing](https://native-sdk.dev/docs/testing) - Test compiled TypeScript apps through isolated native processes, fake effects, model and accessibility assertions, and replay.
+- [Testing in CI](https://native-sdk.dev/docs/testing/ci) - Run headless app tests and add native-host checks for input, accessibility, and screenshots.
 - [Theming](https://native-sdk.dev/docs/theming) - Select built-in themes and customize colors, typography, spacing, and control styles through design tokens.
 - [TypeScript Cores](https://native-sdk.dev/docs/typescript) - TypeScript app-core subset, effects, subscriptions, and the Node-based development loop.
 - [TypeScript Services](https://native-sdk.dev/docs/typescript/services) - Static-tier TypeScript services for filesystem, parsing, and other work outside the deterministic app core.
@@ -50,22 +52,27 @@
 - [Media Surface](https://native-sdk.dev/docs/components/media-surface) - Component for presenting externally produced RGBA textures such as video, camera, or custom-renderer frames through a model-bound surface ID.
 - [Native SDK Packages](https://native-sdk.dev/docs/packages) - Npm package and CLI distribution for the SDK, including platform-specific binaries and the bundled SDK source.
 - [Tooltip](https://native-sdk.dev/docs/components/tooltip) - Runtime-managed anchored tooltip with hover intent, keyboard-focus behavior, configurable delay, and deterministic automation support.
+- [TypeScript Package Compatibility](https://native-sdk.dev/docs/typescript/packages) - Use library code through compiled services, WebView frontends, subprocesses, or compatible local core modules.
 - [Weaver](https://github.com/unmde/weaver#readme) - Pre-alpha Windows and macOS desktop-widget platform with a TSX authoring SDK, CLI, Zig and QuickJS runtime, and a maintained Native SDK fork for transparent desktop surfaces.
 - [Zogien's Native SDK Fork](https://github.com/zogien/native#readme) - Maintained Native SDK fork published as `@zogien/native-sdk`, with desktop app handoff, process lifecycle, and packaging extensions.
 - [Zot for Native SDK](https://github.com/patriceckhart/zot-native-sdk/tree/main/packages/native-sdk#readme) - TypeScript adapter for driving the Zot agent runtime through line-framed Native SDK subprocess effects that can be recorded and replayed.
 
 ## Framework Integrations
 
+Native SDK can host an existing web frontend in a WebView and expose native capabilities to it through a JavaScript bridge.
+
 - [Android Example](https://github.com/vercel-labs/native/tree/main/examples/android#readme) - Android host using Kotlin, a `SurfaceView`, JNI, and the Native SDK C ABI for lifecycle, input, accessibility, and rendering.
 - [Embedded App](https://native-sdk.dev/docs/embed) - Embed Native SDK applications and rendering surfaces inside platform-owned mobile or desktop hosts through the C ABI.
 - [Frontend Integration](https://native-sdk.dev/docs/frontend) - Connect an existing web frontend to a Native SDK app, with development-server and packaged-asset configuration.
 - [iOS Example](https://github.com/vercel-labs/native/tree/main/examples/ios#readme) - UIKit and Swift host using a Native SDK static library and C ABI for lifecycle, viewport, input, accessibility, and rendering.
+- [JavaScript Bridge](https://native-sdk.dev/docs/bridge) - Connect a WebView frontend to Zig handlers with JSON messages, origin policies, and native permissions.
 - [Next.js Example](https://github.com/vercel-labs/native/tree/main/examples/next#readme) - Native SDK shell around a Next.js frontend.
 - [React Example](https://github.com/vercel-labs/native/tree/main/examples/react#readme) - Native SDK shell around a React frontend.
 - [Svelte Example](https://github.com/vercel-labs/native/tree/main/examples/svelte#readme) - Native SDK shell around a Svelte frontend.
 - [Swift Toolchain Proof](https://github.com/vercel-labs/native/tree/main/tests/swift-toolchain-proof#readme) - Upstream macOS fixture that links app-owned Swift and embeds an `NSHostingView` through a C ABI.
 - [Vite Integration](https://native-sdk.dev/docs/frontend#framework-recipes) - Official recipe for connecting a Vite development server to a Native SDK WebView.
 - [Vue Example](https://github.com/vercel-labs/native/tree/main/examples/vue#readme) - Native SDK shell around a Vue frontend.
+- [Web Engines](https://native-sdk.dev/docs/web-engines) - Configure WKWebView, WebKitGTK, or WebView2 through the system engine, or bundle Chromium with CEF on macOS.
 - [WebViews](https://native-sdk.dev/docs/webviews) - Embed and compose WebView surfaces alongside native UI.
 
 ## Apps
@@ -88,6 +95,7 @@
 - [Goose (Honk300)](https://github.com/RealEmmettS/goose/tree/main/settings#readme) - Desktop pet with a Native SDK and Zig settings app for appearance, behavior, permissions, and updates on macOS, Linux, and Windows.
 - [Hyper Term](https://github.com/phodal/hyper-term#readme) - macOS-first terminal and coding-agent workspace using Native SDK for native chrome, a Rust-owned PTY bridge, and an anchored system WebView for terminal rendering.
 - [Inbox Zero Mail](https://github.com/inbox-zero/inbox-zero-mail/tree/main/NativeApp#readme) - Cross-platform Gmail and Outlook client rendered with Native SDK and Zig, with OAuth, native multi-window composition, search, message actions, and deterministic tests.
+- [Jaro](https://github.com/AdamGera/Jaro#readme) - Offline dictation, meeting recording, and transcription app using Native SDK WebView hosts for macOS and Linux, with a documented Windows port.
 - [Lavalamp](https://github.com/root-daemon/lavalamp-rewritten#readme) - Local AI coding assistant with a Native SDK desktop client for sessions, streamed conversations, tool results, permissions, questions, and composer workflows.
 - [Lumiveo](https://github.com/fujahgabriel/Lumiveo#readme) - macOS app-demo video editor using a Native SDK Zig and WebView shell, React and Remotion editing, native dialogs, and a bundled local worker.
 - [Maat](https://github.com/lzitser23/maat#readme) - Local-first macOS and Windows visual asset manager using Native SDK, Zig, React, SQLite, native file operations, and a system WebView.
@@ -97,6 +105,7 @@
 - [MetaWork](https://github.com/metask-ai/metawork#readme) - Coding-agent workspace for macOS and Windows with task history, approvals, and resumable sessions, using a maintained Native SDK fork for its desktop host.
 - [Mousemove](https://github.com/wjx/mousemove#readme) - Native Windows mouse activity utility using Native SDK canvas rendering, raw input handling, background timers, and a click-through desktop overlay.
 - [Notary](https://github.com/zig-nostr/notary#readme) - Nostr remote signer for macOS with a Native SDK approval interface and an isolated signing daemon, formerly called Signet.
+- [Oars](https://github.com/onyedikachi-david/oars#readme) - Server administration workspace for macOS and Linux with a Native SDK WebView shell, React frontend, Zig core, and SSH-backed terminals, files, and monitoring.
 - [OCPP DebugKit Studio](https://github.com/ocpp-debugkit/studio#readme) - Early-stage native OCPP charging-session debugger built with Zig and Native SDK, with macOS/Linux CI and automation-driven smoke testing.
 - [openbar2000](https://github.com/atresnjo/openbar2000#readme) - Native macOS audio player using Native SDK markup and TypeScript core logic with local-file playback, Spotify integration, keyboard controls, and a bundled Rust helper.
 - [Petdex Desktop](https://github.com/crafter-station/petdex/tree/main/packages/petdex-desktop-native#readme) - Native desktop-pet renderer using Native SDK, atlas-backed animation, model-driven pet states, and automation-based screenshot testing without a WebView or sidecar.
@@ -128,8 +137,10 @@
 - [Code Workbench](https://github.com/vercel-labs/native/tree/main/examples/code-workbench#readme) - TypeScript and Native markup example with independent source editors, IME composition, per-editor undo, and model-driven diff annotations.
 - [Command App](https://github.com/vercel-labs/native/tree/main/examples/command-app#readme) - One command routed consistently through a native toolbar, app menu, tray menu, keyboard shortcut, and trusted WebView bridge.
 - [Deck](https://github.com/vercel-labs/native/tree/main/examples/deck#readme) - Custom-skinned two-window audio deck demonstrating model-declared windows, native playback, registered fonts and icons, deterministic animation, and custom chrome.
+- [Draqun Native Shell](https://github.com/Mopsgamer/draqun/tree/main/native#readme) - Zig and Native SDK WebView client for a separately running Go web app, with an allowlisted origin and documented desktop and experimental mobile targets.
 - [Effects Probe](https://github.com/vercel-labs/native/tree/main/examples/effects-probe#readme) - Focused exercise of spawn, fetch, filesystem, cancellation, worker-wake, and result-delivery effects.
 - [Feed](https://github.com/vercel-labs/native/tree/main/examples/feed#readme) - Native-rendered 100,000-row feed demonstrating windowed list virtualization and runtime-owned scrolling.
+- [Gesture Lab](https://github.com/vercel-labs/native/tree/main/examples/hold-policy#readme) - TypeScript and Native markup example of press-and-hold, secondary activation, disabled controls, and interaction replay.
 - [GPU Components](https://github.com/vercel-labs/native/tree/main/examples/gpu-components#readme) - Interactive Native UI specimens demonstrating component composition, disclosure trees, anchored menus, and controlled state.
 - [GPU Dashboard](https://github.com/vercel-labs/native/tree/main/examples/gpu-dashboard#readme) - Dense native dashboard UI with GPU-rendered widgets.
 - [GPU Surface](https://github.com/vercel-labs/native/tree/main/examples/gpu-surface#readme) - Metal-backed GPU surface composed beside native controls and WebView content.
@@ -147,6 +158,7 @@
 - [Native Shell](https://github.com/vercel-labs/native/tree/main/examples/native-shell#readme) - Native toolbar, sidebar, title accessory, and status bar around a WebView workspace with shared commands and child-window control.
 - [Notes](https://github.com/vercel-labs/native/tree/main/examples/notes#readme) - Persistence example with effects, restore on boot, dialogs, and search.
 - [Official Examples](https://github.com/vercel-labs/native/tree/main/examples#readme) - Native SDK examples covering native UI, WebViews, framework shells, GPU surfaces, mobile embedding, and platform capabilities.
+- [Palette Studio](https://github.com/vercel-labs/native/tree/main/examples/theme-policy#readme) - TypeScript and Native markup example of model-owned themes, manifest accent inheritance, and system appearance.
 - [Pipeline](https://github.com/vercel-labs/native/tree/main/examples/pipeline#readme) - TypeScript example of a model-driven stepper and interactive timeline with keyed reordering, keyboard input, and replay tests.
 - [PULSE](https://github.com/dirnbauer/webconsulting-typo3-lab/tree/main/apps/news-native-studio#readme) - Native-rendered TYPO3 editorial-cockpit prototype using Zig and Native markup to demonstrate newsroom workflows, context menus, command navigation, and deterministic UI tests without a WebView.
 - [Record Store](https://github.com/vercel-labs/native/tree/main/examples/record-store#readme) - TypeScript and Native markup example demonstrating capability-gated records, prefix reads, atomic seeding, updates, and deletes.
@@ -154,6 +166,7 @@
 - [Service Feed Reader](https://github.com/vercel-labs/native/tree/main/examples/service-feed-reader#readme) - TypeScript example demonstrating `Cmd.fetch`, a generated `@native-sdk/services` parser client, typed records, and replay without the network or service process.
 - [Soundboard](https://github.com/vercel-labs/native/tree/main/examples/soundboard#readme) - TypeScript and Native markup music player demonstrating audio effects, subscriptions, cover art, search, native context menus, and adaptive layout.
 - [Split Collapse](https://github.com/vercel-labs/native/tree/main/examples/split-collapse#readme) - Official native-rendered example comparing runtime, markup-declared, and manual pane-collapse animation while measuring frame pacing and optional WebView reflow.
+- [Stream Desk](https://github.com/vercel-labs/native/tree/main/examples/stream-policy#readme) - TypeScript and Native markup example that routes subprocess output and streamed HTTP responses into the model, with cancellation and replay.
 - [System Monitor](https://github.com/vercel-labs/native/tree/main/examples/system-monitor#readme) - TypeScript and Native markup system monitor demonstrating subprocess effects, timers, byte parsing, native charts and tables, and confirmation flows.
 - [Terminal](https://github.com/vercel-labs/native/tree/main/examples/terminal#readme) - Recordable native terminal using PTY effects, libghostty-vt, canvas-rendered text, selection, scrollback, and byte-identical offline replay.
 - [Typography](https://github.com/vercel-labs/native/tree/main/examples/typography#readme) - TypeScript and Native markup example of model-derived design tokens, paragraph alignment, styled text, and a bundled font.
@@ -162,6 +175,8 @@
 - [Voice Memo](https://github.com/vercel-labs/native/tree/main/examples/voice-memo#readme) - TypeScript-core recorder demonstrating microphone or system-audio capture, live input levels, PCM WAV export, and playback on macOS and Windows.
 - [WebView](https://github.com/vercel-labs/native/tree/main/examples/webview#readme) - Inline-HTML shell demonstrating bridge commands, window management, automation, and system or Chromium WebView engines.
 - [Workbench](https://github.com/vercel-labs/native/tree/main/examples/workbench#readme) - Resizable terminal-and-browser workspace demonstrating the runtime terminal component, PTY effects, WebView anchoring, and recorded-session replay.
+- [Workspace Panels](https://github.com/vercel-labs/native/tree/main/examples/window-policy#readme) - TypeScript and Native markup example of model-declared secondary windows, shared state, stable window identity, and close actions.
+- [Writing Desk](https://github.com/vercel-labs/native/tree/main/examples/text-policy#readme) - Text editing example using the SDK's UTF-8 editor state for multiline input, selection, keyboard shortcuts, and IME composition.
 - [∅M〇ᶻ Native Biu Demo](https://github.com/mindon/native-biu-demo#readme) - Minimal zero-config Native SDK demo using `.native` markup, Zig state, hot reload, testing, and the Biu/Bun ecosystem.
 
 ## Skills
@@ -176,7 +191,9 @@
 
 ## Tooling
 
+- [Debugging](https://native-sdk.dev/docs/debugging) - Diagnose Native SDK build and runtime issues with CLI diagnostics, logs, and automation snapshots.
 - [Harness GUI](https://github.com/Morphicai/harness-gui#readme) - Human-interaction SDK and MCP server with a packaged Native SDK shell for notifications, approvals, structured forms, tray behavior, and secrets that stay outside model context.
+- [mise for Native SDK](https://github.com/jdx/mise/blob/main/registry/native-sdk.toml) - Install and pin the Native SDK CLI on Linux, macOS, and Windows through mise's `native-sdk` registry entry.
 - [Native Markup Extension](https://github.com/vercel-labs/native/tree/main/editors/native-markup#readme) - VS Code extension, TextMate grammar, and language-server setup for `.native` markup.
 - [Native SDK CLI](https://native-sdk.dev/docs/cli) - Commands for initializing, developing, checking, testing, building, packaging, and automating apps.
 - [Themes](https://github.com/henryoman/awesome-vercel-native/tree/main/themes#readme) - Browse Native SDK themes, open the visual gallery, install packs, and read the theme-pack specification.
