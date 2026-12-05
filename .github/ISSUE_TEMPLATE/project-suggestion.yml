@@ -60,7 +60,7 @@ body:
     id: evidence
     attributes:
       label: Native SDK evidence
-      description: Link to an app.zon, dependency, source file, documentation, screenshot, or release that confirms the project uses Vercel Labs Native SDK.
+      description: Link to an app.json or app.zon manifest, dependency, source file, documentation, screenshot, or release that confirms the project's Native SDK integration.
     validations:
       required: true
   - type: checkboxes
@@ -78,7 +78,7 @@ body:
           required: true
         - label: The project is documented and is more than an empty scaffold, placeholder, or announcement.
           required: true
-        - label: The project uses the current official `vercel-labs/native` repository or published Native SDK package, not a superseded predecessor or legacy CLI.
+        - label: The project uses the official vercel-labs/native repository, a published @native-sdk/* package, or a maintained fork that meets the curation rules.
           required: true
         - label: I read `rules.md` and confirmed the project fits this list's Native SDK-specific scope.
           required: true
